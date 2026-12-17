@@ -23,13 +23,22 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { slug } = await params;
     const post = await getPostBySlug(slug);
-    if (!post) return { title: "Artículo no encontrado" };
+    if (!post) return { title: "Artículo no encontrado | Josepja" };
+    const canonicalSlug = normalizePostSlug(post.slug || slug);
+    const canonicalPath = `/blog/${canonicalSlug}`;
     return {
         title: `${post.title} | Blog Josepja`,
         description: post.excerpt,
+        alternates: {
+            canonical: canonicalPath,
+        },
         openGraph: {
             title: post.title,
             description: post.excerpt,
+            url: canonicalPath,
+            siteName: "Josepja",
+            locale: "es_MX",
+            type: "article",
             images: post.coverImageUrl ? [{ url: post.coverImageUrl }] : [],
         },
     };

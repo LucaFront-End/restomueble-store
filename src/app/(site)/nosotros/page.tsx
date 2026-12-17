@@ -5,6 +5,17 @@ import NosotrosClient from "./NosotrosClient";
 export const metadata: Metadata = {
     title: "Nosotros | Josepja Muebles | Mobiliario para Restaurantes",
     description: "Más de 30 años fabricando mobiliario industrial para restaurantes, hoteles y cafeterías en México. Conoce nuestra historia, valores y compromiso con la calidad.",
+    alternates: {
+        canonical: "/nosotros",
+    },
+    openGraph: {
+        title: "Nosotros | Josepja Muebles | Mobiliario para Restaurantes",
+        description: "Más de 30 años fabricando mobiliario industrial para restaurantes, hoteles y cafeterías en México. Conoce nuestra historia, valores y compromiso con la calidad.",
+        url: "/nosotros",
+        siteName: "Josepja",
+        locale: "es_MX",
+        type: "website",
+    },
 };
 
 export const revalidate = 60;

@@ -39,16 +39,41 @@ export async function generateStaticParams() {
 // Metadata dinámica para SEO
 export async function generateMetadata({ params }: { params: Promise<{ landing: string }> }): Promise<Metadata> {
     const { landing: slug } = await params;
+    const humanizeSlug = (s: string) =>
+        s
+            .replace(/-/g, " ")
+            .replace(/\b\w/g, (c) => c.toUpperCase());
+    const formatSeoTitle = (rawTitle: string, fallbackLabel: string) => {
+        const clean = (rawTitle || "").trim();
+        if (!clean) {
+            return `Muebles para restaurantes en ${fallbackLabel} | Josepja`;
+        }
+        return /josepja/i.test(clean) ? clean : `${clean} | Josepja`;
+    };
+    const defaultDesc =
+        "Fabricamos muebles para restaurantes, mesas y sillas de uso rudo en Josepja con envío a toda la República Mexicana.";
 
     // 1. Check TiendasSEO first
     const tienda = await getStoreLandingBySlug(slug);
     if (tienda) {
         const seoTitle = tienda.tituloSeo || tienda.titulo;
-        const seoDesc = tienda.metadescripcion || tienda.descripcion;
+        const seoDesc = (tienda.metadescripcion || tienda.descripcion || "").trim() || defaultDesc;
+        const finalTitle = formatSeoTitle(seoTitle, humanizeSlug(tienda.slug || slug));
+        const canonicalPath = `/${tienda.slug || slug}`;
         return {
-            title: `${seoTitle} | Josepja`,
+            title: finalTitle,
             description: seoDesc,
-            openGraph: { title: seoTitle, description: seoDesc, locale: "es_MX" },
+            alternates: {
+                canonical: canonicalPath,
+            },
+            openGraph: {
+                title: finalTitle,
+                description: seoDesc,
+                url: canonicalPath,
+                siteName: "Josepja",
+                locale: "es_MX",
+                type: "website",
+            },
         };
     }
 
@@ -60,14 +85,27 @@ export async function generateMetadata({ params }: { params: Promise<{ landing: 
             landing = { _id: "", ...fallback, keywords: fallback.keywords.join(", ") };
         }
     }
-    if (!landing) return { title: "Página no encontrada" };
+    if (!landing) return { title: "Página no encontrada | Josepja" };
     const landingSeoTitle = landing.tituloSeo || landing.titulo;
-    const landingSeoDesc = landing.tituloMetadescripcion || landing.descripcion;
+    const landingSeoDesc = (landing.tituloMetadescripcion || landing.descripcion || "").trim() || defaultDesc;
+    const fallbackPlace = (landing.ciudad || landing.estado || "").trim() || humanizeSlug(landing.slug || slug);
+    const finalTitle = formatSeoTitle(landingSeoTitle, fallbackPlace);
+    const canonicalPath = `/${landing.slug || slug}`;
     return {
-        title: `${landingSeoTitle} | Josepja`,
+        title: finalTitle,
         description: landingSeoDesc,
         keywords: landing.keywords,
-        openGraph: { title: landingSeoTitle, description: landingSeoDesc, locale: "es_MX" },
+        alternates: {
+            canonical: canonicalPath,
+        },
+        openGraph: {
+            title: finalTitle,
+            description: landingSeoDesc,
+            url: canonicalPath,
+            siteName: "Josepja",
+            locale: "es_MX",
+            type: "website",
+        },
     };
 }
 

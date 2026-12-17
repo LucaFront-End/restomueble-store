@@ -48,12 +48,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         return { title: "Colección no encontrada | Josepja" };
     }
 
+    const canonicalPath = `/tienda/${collection.slug}`;
     return {
         title: `${collection.name} | Josepja — Mobiliario Premium`,
         description: collection.description,
+        alternates: {
+            canonical: canonicalPath,
+        },
         openGraph: {
             title: `${collection.name} | Josepja`,
             description: collection.description,
+            url: canonicalPath,
+            siteName: "Josepja",
+            locale: "es_MX",
+            type: "website",
         },
     };
 }

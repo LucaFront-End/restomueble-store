@@ -1,6 +1,19 @@
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+    title: "¡Gracias por tu compra! | Josepja",
+    description: "Confirmación de tu pedido en Josepja.",
+    alternates: {
+        canonical: "/gracias",
+    },
+    robots: {
+        index: false,
+        follow: false,
+    },
+};
 
 export default function ThankYouPage() {
     return (

@@ -10,6 +10,17 @@ export const revalidate = 300; // Refresh every 5 minutes
 export const metadata: Metadata = {
     title: "Blog Josepja | Mobiliario para restaurantes | Mesas y sillas para restaurante",
     description: "Aprende sobre Mobiliario para restaurantes, Mesas para restaurantes, mesas para cafetería y Mesas y Sillas para restaurante con consejos y tendencias de Josepja.",
+    alternates: {
+        canonical: "/blog",
+    },
+    openGraph: {
+        title: "Blog Josepja | Mobiliario para restaurantes | Mesas y sillas para restaurante",
+        description: "Aprende sobre Mobiliario para restaurantes, Mesas para restaurantes, mesas para cafetería y Mesas y Sillas para restaurante con consejos y tendencias de Josepja.",
+        url: "/blog",
+        siteName: "Josepja",
+        locale: "es_MX",
+        type: "website",
+    },
 };
 
 export default async function BlogPage() {

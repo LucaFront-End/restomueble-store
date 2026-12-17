@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getWixServerClient } from "@/lib/wixClientServer";
 import HeroCarousel from "@/components/HeroCarousel";
 import CategoryBento from "@/components/CategoryBento";
@@ -12,6 +13,22 @@ import { products } from "@wix/stores";
 
 
 export const revalidate = 60; // Revalidar cada 60 segundos para reflejar cambios del CMS rápidamente
+
+export const metadata: Metadata = {
+    title: "Josepja | Muebles para restaurantes en CDMX | Mesas y sillas para restaurante",
+    description: "En Josepja fabricamos Muebles para restaurantes en CDMX, incluyendo Mesas para restaurantes, mesas para cafetería y Mesas y Sillas para restaurante de uso rudo. Envíos a toda la República.",
+    alternates: {
+        canonical: "/",
+    },
+    openGraph: {
+        title: "Josepja | Muebles para restaurantes en CDMX | Mesas y sillas para restaurante",
+        description: "En Josepja fabricamos Muebles para restaurantes en CDMX, incluyendo Mesas para restaurantes, mesas para cafetería y Mesas y Sillas para restaurante de uso rudo. Envíos a toda la República.",
+        url: "/",
+        siteName: "Josepja",
+        locale: "es_MX",
+        type: "website",
+    },
+};
 
 export default async function Home() {
     const wixClient = getWixServerClient();

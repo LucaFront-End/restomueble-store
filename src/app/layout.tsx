@@ -22,9 +22,17 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://josepja.com"),
   title: "Josepja | Muebles para restaurantes en CDMX | Mesas y sillas para restaurante",
   description: "En Josepja fabricamos Muebles para restaurantes en CDMX, incluyendo Mesas para restaurantes, mesas para cafetería y Mesas y Sillas para restaurante de uso rudo. Envíos a toda la República.",
   keywords: ["muebles restaurante", "sillas restaurante", "mesas restaurante", "mesas cafetería", "mobiliario", "fabricación México", "Josepja"],
+  openGraph: {
+    title: "Josepja | Muebles para restaurantes en CDMX | Mesas y sillas para restaurante",
+    description: "En Josepja fabricamos Muebles para restaurantes en CDMX, incluyendo Mesas para restaurantes, mesas para cafetería y Mesas y Sillas para restaurante de uso rudo. Envíos a toda la República.",
+    siteName: "Josepja",
+    locale: "es_MX",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getWixServerClient } from "@/lib/wixClientServer";
 import { COLLECTIONS } from "@/lib/wixCollections";
 import { CatalogueHero } from "@/components/catalogue/CatalogueHero";
@@ -5,6 +6,22 @@ import { ProductCard } from "@/components/catalogue/ProductCard";
 import Link from "next/link";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+    title: "Catálogo de Productos | Josepja — Mobiliario para Restaurantes",
+    description: "Descubre nuestra colección completa de mobiliario para hospitalidad: mesas, sillas, conjuntos y salas lounge de uso rudo.",
+    alternates: {
+        canonical: "/tienda",
+    },
+    openGraph: {
+        title: "Catálogo de Productos | Josepja — Mobiliario para Restaurantes",
+        description: "Descubre nuestra colección completa de mobiliario para hospitalidad: mesas, sillas, conjuntos y salas lounge de uso rudo.",
+        url: "/tienda",
+        siteName: "Josepja",
+        locale: "es_MX",
+        type: "website",
+    },
+};
 
 // Fetch all products from Wix
 async function getProducts() {

@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { getWixServerClient } from "@/lib/wixClientServer";
+import { normalizeSlug } from "@/lib/wixCollections";
 import { notFound } from "next/navigation";
 import ProductPageClient from "./ProductPageClient";
 import { ReviewsSection } from "@/components/catalogue/ReviewsSection";
@@ -73,13 +75,15 @@ async function getRelatedProducts(limit = 8) {
     }
 }
 
-export async function generateMetadata({ params }: PageProps) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const { slug } = await params;
     const product = await getProduct(slug);
 
     if (!product) return { title: "Producto no encontrado | Josepja" };
 
     const name = product.name || "Producto";
+    const canonicalSlug = normalizeSlug(product.slug || slug);
+    const canonicalPath = `/producto/${canonicalSlug}`;
 
     // Strip HTML tags from Wix rich-text description
     const rawDesc = product.description || "";
@@ -94,9 +98,16 @@ export async function generateMetadata({ params }: PageProps) {
     return {
         title,
         description,
+        alternates: {
+            canonical: canonicalPath,
+        },
         openGraph: {
             title,
             description,
+            url: canonicalPath,
+            siteName: "Josepja",
+            locale: "es_MX",
+            type: "website",
             images: product.media?.mainMedia?.image?.url
                 ? [{ url: product.media.mainMedia.image.url, width: 1200, height: 630, alt: name }]
                 : [],

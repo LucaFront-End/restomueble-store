@@ -10,6 +10,18 @@ export const metadata: Metadata = {
     title: "Zonas de Servicio | Josepja — Mobiliario para Restaurantes",
     description:
         "Encuentra mobiliario para restaurantes en tu zona. Josepja ofrece mesas, sillas, conjuntos y booths con envío a toda la República Mexicana.",
+    alternates: {
+        canonical: "/zonas",
+    },
+    openGraph: {
+        title: "Zonas de Servicio | Josepja — Mobiliario para Restaurantes",
+        description:
+            "Encuentra mobiliario para restaurantes en tu zona. Josepja ofrece mesas, sillas, conjuntos y booths con envío a toda la República Mexicana.",
+        url: "/zonas",
+        siteName: "Josepja",
+        locale: "es_MX",
+        type: "website",
+    },
     robots: { index: true, follow: true },
 };
 

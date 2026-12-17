@@ -19,6 +19,17 @@ async function getProducts() {
 export const metadata: Metadata = {
     title: "Tienda Josepja | Mesas y sillas para restaurante en CDMX | Mobiliario para restaurantes",
     description: "Compra en Josepja Mobiliario para restaurantes: Mesas para restaurantes, mesas para cafetería y Mesas y Sillas para restaurante de alta resistencia en CDMX. Envíos a toda la República.",
+    alternates: {
+        canonical: "/tienda",
+    },
+    openGraph: {
+        title: "Tienda Josepja | Mesas y sillas para restaurante en CDMX | Mobiliario para restaurantes",
+        description: "Compra en Josepja Mobiliario para restaurantes: Mesas para restaurantes, mesas para cafetería y Mesas y Sillas para restaurante de alta resistencia en CDMX. Envíos a toda la República.",
+        url: "/tienda",
+        siteName: "Josepja",
+        locale: "es_MX",
+        type: "website",
+    },
 };
 
 export default async function TiendaPage() {
